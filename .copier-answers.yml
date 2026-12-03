@@ -7,7 +7,7 @@ is_public: true
 is_web_app: false
 project_name: renovate-config
 repo_id: '694739672'
-repo_language: ja
+repo_language: en
 storybook: false
 subpackages: []
 type: node
