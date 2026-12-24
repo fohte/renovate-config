@@ -3,9 +3,6 @@
   "private": true,
   "packageManager": "pnpm@12.7.0",
   "type": "module",
-  "imports": {
-    "#*": "./src/*.ts"
-  },
   "scripts": {
     "lint": "eslint .",
     "format:eslint": "eslint --fix .",
@@ -15,9 +12,6 @@
     "test:type": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:watch": "vitest"
-  },
-  "dependencies": {
-    "neverthrow": "8.2.0"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
@@ -35,6 +29,7 @@
     "prettier": "3.10.1",
     "renovate": "43.288.0",
     "typescript": "6.0.3",
-    "vitest": "4.1.12"
+    "vitest": "4.1.12",
+    "neverthrow": "8.2.0"
   }
 }
