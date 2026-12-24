@@ -6,5 +6,6 @@
   "entry": [
     "tests/helpers/renovate-loader.mjs",
     "tests/helpers/renovate-runner.mjs"
-  ]
+  ],
+  "project": ["**!", "!tests/**!"]
 }

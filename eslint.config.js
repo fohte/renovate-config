@@ -8,8 +8,7 @@ export default config(
   {
     ignores: ['**/*.cjs'],
   },
-  // tests/**/*.ts is not covered by the `#*` subpath import map (src/*.ts only),
-  // so relative imports are allowed here.
+  // No subpath import map covers tests/, so relative imports are allowed here.
   {
     files: ['tests/**/*.ts'],
     rules: {
