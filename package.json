@@ -1,7 +1,7 @@
 {
   "name": "renovate-config",
   "private": true,
-  "packageManager": "pnpm@12.4.0",
+  "packageManager": "pnpm@12.7.0",
   "type": "module",
   "imports": {
     "#*": "./src/*.ts"
@@ -21,13 +21,13 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
-    "@fohte/eslint-config": "0.5.1",
-    "@ninoseki/eslint-plugin-neverthrow": "0.3.1",
+    "@fohte/eslint-config": "0.5.3",
+    "@ninoseki/eslint-plugin-neverthrow": "0.4.0",
     "@tsconfig/node-lts": "24.0.1",
     "@tsconfig/strictest": "2.0.9",
-    "@types/node": "24.13.6",
+    "@types/node": "24.19.2",
     "concurrently": "10.0.7",
-    "eslint": "10.11.0",
+    "eslint": "10.15.0",
     "eslint-plugin-simple-import-sort": "13.0.0",
     "json5": "2.2.3",
     "nock": "14.0.17",
