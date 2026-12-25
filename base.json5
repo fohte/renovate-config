@@ -111,6 +111,13 @@
       minimumReleaseAge: null,
       prPriority: 100,
     },
+    // Renovate itself: otherwise other updates can fill `prConcurrentLimit`
+    // indefinitely and leave repositories running an old Renovate.
+    {
+      matchManagers: ['github-actions'],
+      matchPackageNames: ['renovatebot/github-action'],
+      prPriority: 100,
+    },
 
     // ==========================================================================
     // automerge
