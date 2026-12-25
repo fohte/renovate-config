@@ -122,6 +122,14 @@
     // ==========================================================================
     // automerge
     // ==========================================================================
+    // Let automerged updates keep flowing while manual PRs stay open. The limit
+    // stays finite because each merge rebases the other automerge PRs and reruns
+    // their CI. Renovate applies packageRules twice per update, so this also
+    // matches updates that a later rule or preset makes automerge.
+    {
+      matchJsonata: ['automerge = true'],
+      prConcurrentLimit: 10,
+    },
     // Automerge low-risk updates to reduce PR noise.
     {
       matchManagers: ['github-actions'],
