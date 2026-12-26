@@ -28,7 +28,7 @@
     "knip": "6.57.0",
     "prettier": "3.10.3",
     "renovate": "43.288.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vitest": "4.1.12",
     "neverthrow": "8.2.0"
   }
