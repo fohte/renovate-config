@@ -12,6 +12,15 @@
       matchSourceUrls: ['https://github.com/clap-rs/clap'],
       groupName: 'clap monorepo',
     },
+    // ========================================================================
+    // versioning
+    // ========================================================================
+    {
+      matchManagers: ['cargo'],
+      matchPackageNames: ['fohte/service-kit'],
+      versioning: 'regex:^rust-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+      minimumReleaseAge: null,
+    },
 
     // ==========================================================================
     // grouping
