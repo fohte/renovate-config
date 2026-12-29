@@ -70,6 +70,9 @@ export interface MockGitHubRepo {
   // Format: owner/repo (e.g., 'actions/checkout')
   name: string
   tags: string[]
+  // Map of tag to release timestamp (ISO 8601 format)
+  // If not specified, defaults to a date old enough to pass minimumReleaseAge
+  releaseTimes?: Record<string, string>
 }
 
 export interface MockNodeVersion {
@@ -475,8 +478,6 @@ export class RenovateTestContext {
               return
             }
 
-            const releaseTimestamp = defaultMockReleaseTime()
-
             // github-releases datasource (queryReleases) sends a `releases(...)`
             // query, distinct from the `refs(...)` query used by the
             // github-tags datasource (queryTags). Detect which one was sent
@@ -487,7 +488,8 @@ export class RenovateTestContext {
             const nodes = isReleasesQuery
               ? repoData.tags.map((tag, index) => ({
                   version: tag,
-                  releaseTimestamp,
+                  releaseTimestamp:
+                    repoData.releaseTimes?.[tag] ?? defaultMockReleaseTime(),
                   isDraft: false,
                   isPrerelease: false,
                   url: `https://github.com/${repoName}/releases/tag/${tag}`,
@@ -500,7 +502,8 @@ export class RenovateTestContext {
                   target: {
                     type: 'Commit',
                     oid: '0'.repeat(40),
-                    releaseTimestamp,
+                    releaseTimestamp:
+                      repoData.releaseTimes?.[tag] ?? defaultMockReleaseTime(),
                   },
                 }))
 
