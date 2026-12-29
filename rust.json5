@@ -12,6 +12,9 @@
       matchSourceUrls: ['https://github.com/clap-rs/clap'],
       groupName: 'clap monorepo',
     },
+    // ========================================================================
+    // versioning
+    // ========================================================================
     {
       matchManagers: ['cargo'],
       matchPackageNames: ['fohte/service-kit'],
